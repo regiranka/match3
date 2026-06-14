@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/alienBlue_Round.png-2d196738359ad03307168f5c2857b27a.stex"
+path="res://.import/alienBlue_round.png-f19ad925d4167580bbf669146dc6ed58.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Aliens/alienBlue_Round.png"
-dest_files=[ "res://.import/alienBlue_Round.png-2d196738359ad03307168f5c2857b27a.stex" ]
+source_file="res://Aliens/alienBlue_round.png"
+dest_files=[ "res://.import/alienBlue_round.png-f19ad925d4167580bbf669146dc6ed58.stex" ]
 
 [params]
 

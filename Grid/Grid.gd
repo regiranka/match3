@@ -13,6 +13,7 @@ var height: = 10
 var x_start: = 70
 var y_start: = 910
 var grid_size: = 62
+var score = 0;
 
 var all_pieces = []
 
@@ -23,12 +24,16 @@ var is_touching = false
 var is_waiting = false
 
 onready var pieces_container = $PiecesContainer
-
+onready var score_label = $ScoreLabel
 
 func _ready():
 	randomize()
 	all_pieces = make_2d_array()
 	spawn_pieces()
+	update_score()
+	
+func update_score():
+	score_label.text = "Poäng: " + str(score)
 
 
 func make_2d_array():
@@ -188,12 +193,19 @@ func find_matches():
 
 
 func delete_matches():
+	var deleted_count = 0
 	for i in width:
 		for j in height:
 			if all_pieces[i][j] != null:
 				if all_pieces[i][j].matched:
+
+					deleted_count += 1
+
 					all_pieces[i][j].queue_free()
 					all_pieces[i][j] = null
+
+	score += deleted_count * deleted_count
+	update_score()
 
 
 func collapse_columns():
